@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datasleuth"
+version = "0.1.0"
+description = "An analytics agent that plans, queries real data, and checks its own claims before reporting."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abhirami Ramadas" }]
+dependencies = [
+    "anthropic>=0.40",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+datasleuth = "datasleuth.cli:main"
+
+[tool.setuptools]
+packages = ["datasleuth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

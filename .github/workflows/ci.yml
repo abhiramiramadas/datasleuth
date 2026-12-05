@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Unit tests (offline, fake model)
+        run: pytest -q
+      - name: Fetch pinned datasets and check hashes
+        run: datasleuth fetch
+      - name: Re-run case studies (every finding must verify)
+        run: python -m casestudies.run_casestudies

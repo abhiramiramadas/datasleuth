@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+
+# downloaded by `datasleuth fetch` (pinned + hash-checked, so no need to commit)
+data/*.csv
+data/*.part
+
+# live agent runs
+runs/

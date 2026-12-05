@@ -1,0 +1,161 @@
+{
+  "question": "How do India's CO2 emissions compare with China, the US and the world?",
+  "plan": [
+    "Check units and that 'World' is an aggregate row, not a country.",
+    "Compare 2025 per-person emissions for India, China, US, World.",
+    "Measure how India's total changed since 2000.",
+    "Compare India's share of this year's vs all-time (cumulative) emissions."
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "dataset": "co2",
+      "expr": "df[(df.year == 2025) & df.country.isin([\"India\", \"China\", \"United States\", \"World\"])].set_index(\"country\")[\"co2_per_capita\"].sort_values()",
+      "purpose": "2025 per-capita emissions, tonnes/person",
+      "ok": true,
+      "preview": "country\nIndia             2.188\nWorld             4.737\nChina             8.769\nUnited States    14.500"
+    },
+    {
+      "id": "q2",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"India\") & (df.year == 2025)][\"co2_per_capita\"]",
+      "purpose": "India 2025",
+      "ok": true,
+      "preview": "23611    2.188"
+    },
+    {
+      "id": "q3",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"World\") & (df.year == 2025)][\"co2_per_capita\"]",
+      "purpose": "World 2025",
+      "ok": true,
+      "preview": "55540    4.737"
+    },
+    {
+      "id": "q4",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"United States\") & (df.year == 2025)][\"co2_per_capita\"]",
+      "purpose": "US 2025",
+      "ok": true,
+      "preview": "53453    14.5"
+    },
+    {
+      "id": "q5",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"India\") & (df.year == 2025)][\"co2\"].iloc[0] / df[(df.country == \"India\") & (df.year == 2000)][\"co2\"].iloc[0]",
+      "purpose": "India total in 2025 relative to 2000",
+      "ok": true,
+      "preview": "3.337534850574904"
+    },
+    {
+      "id": "q6",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"India\") & (df.year == 2025)][\"share_global_co2\"]",
+      "purpose": "India % of world emissions in 2025",
+      "ok": true,
+      "preview": "23611    8.215"
+    },
+    {
+      "id": "q7",
+      "dataset": "co2",
+      "expr": "df[(df.country == \"India\") & (df.year == 2025)][\"share_global_cumulative_co2\"]",
+      "purpose": "India % of all CO2 ever emitted",
+      "ok": true,
+      "preview": "23611    3.667"
+    },
+    {
+      "id": "q8",
+      "dataset": "co2",
+      "expr": "df[(df.year == 2025) & df.iso_code.notna() & ~df.iso_code.str.startswith(\"OWID\", na=False)].set_index(\"country\")[\"co2\"].rank(ascending=False)[\"India\"]",
+      "purpose": "India's rank by total emissions among countries (aggregates excluded)",
+      "ok": true,
+      "preview": "3.0"
+    },
+    {
+      "id": "q9",
+      "dataset": "co2",
+      "expr": "df[df.country.isin([\"India\", \"China\", \"United States\", \"World\"]) & (df.year >= 1990)].pivot(index=\"year\", columns=\"country\", values=\"co2_per_capita\")",
+      "purpose": "Per-capita trend since 1990",
+      "ok": true,
+      "preview": "country  China  India  United States  World\nyear                                       \n1990     2.157  0.675         20.247  4.276\n1991     2.241  0.703         19.784  4.288\n1992     2.310  0.733         19.960  4.095\n1993     2.438  0.741         20.112  4.074\n1994     2.565  0.765         20.215  4.055\n1995     2.754  0.798         20.249  4.091\n1996     2.852  0.847         20.684  4.155\n1997     2.842  0.866         20.754  4.124\n1998     2.695  0.867         20.792  4.053\n1999     2.828  0.908         20.819  4.082\n2000     2.882  0.907         21.383  4.133\n2001     2.924  0.900         20.758  4.106\n2002     3.201  0.905         20.703  4.142\n2003     3.753  0.917         20.704  4.305\n2004     4.027  0.955         20.867  4.399\n2005     4.514  1.023         20.713  4.499\n2006     4.949  1.103         20.237  4.583\n2007     5.292  1.171         20.266  4.664\n2008     5.649  1.234         19.402  4.682\n2009     5.908  1.317         17.807  4.545\n2010     6.427  1.350         18.210  4.746\n2011     7.059  1.400         17.618  4.853\n2012     7.191  1.507         16.799  4.850\n2013     7.266  1.541         17.078  4.836\n2014     7.241  1.636         17.115  4.812\n2015     7.121  1.679         16.455  4.750\n2016     7.006  1.749         15.944  4.695\n2017     7.149  1.783         15.635  4.718\n2018     7.355  1.886         15.992  4.769\n2019     7.499  1.877         15.506  4.744\n2020     7.624  1.725         13.828  4.450\n2021     7.925  1.888         14.752  4.638\n2022     8.206  1.979         14.833  4.671\n2023     8.648  2.120         14.336  4.713\n2024     8.737  2.189         14.219  4.735\n2025     8.769  2.188         14.500  4.737"
+    },
+    {
+      "id": "q10",
+      "dataset": "co2",
+      "expr": "df[(df.year == 2025) & df.country.isin([\"India\", \"China\", \"United States\", \"World\"])].set_index(\"country\")[[\"share_global_co2\", \"share_global_cumulative_co2\"]].drop(\"World\").rename(columns={\"share_global_co2\": \"Share of 2025 emissions\", \"share_global_cumulative_co2\": \"Share of all emissions since 1750\"})",
+      "purpose": "Share of today's vs all-time emissions",
+      "ok": true,
+      "preview": "               Share of 2025 emissions  Share of all emissions since 1750\ncountry                                                                  \nChina                           31.844                             15.819\nIndia                            8.215                              3.667\nUnited States                   12.913                             23.285"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "India ranked #3 among countries by total CO2 in 2025.",
+      "query_id": "q8",
+      "value": 3.0,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 3.0."
+    },
+    {
+      "claim": "In 2025 an average person in India emitted 2.19 t of CO2.",
+      "query_id": "q2",
+      "value": 2.188,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 2.188."
+    },
+    {
+      "claim": "The world average was 4.74 t per person.",
+      "query_id": "q3",
+      "value": 4.737,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 4.737."
+    },
+    {
+      "claim": "The US average was 14.5 t per person, about 6.6x India's.",
+      "query_id": "q4",
+      "value": 14.5,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 14.5."
+    },
+    {
+      "claim": "India's total emissions grew 3.34x between 2000 and 2025.",
+      "query_id": "q5",
+      "value": 3.337534850574904,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 3.337534850574904."
+    },
+    {
+      "claim": "India produced 8.2% of world CO2 in 2025 \u2026",
+      "query_id": "q6",
+      "value": 8.215,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 8.215."
+    },
+    {
+      "claim": "\u2026 but only 3.7% of all CO2 emitted since 1750.",
+      "query_id": "q7",
+      "value": 3.667,
+      "tolerance": 0.01,
+      "status": "verified",
+      "note": "Re-run gives 3.667."
+    }
+  ],
+  "charts": [
+    {
+      "file": "chart1.png",
+      "title": "CO2 per person since 1990",
+      "query_id": "q9"
+    },
+    {
+      "file": "chart2.png",
+      "title": "Share of world CO2: this year vs all time",
+      "query_id": "q10"
+    }
+  ]
+}
