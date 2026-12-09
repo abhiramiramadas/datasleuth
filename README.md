@@ -104,14 +104,18 @@ country.
 python -m evals.run_evals --truth     # see the ground truths without calling the API
 ```
 
-## Limits
+## Limitations and trade-offs
 
+- **Proof of arithmetic, not of judgement.** The checker proves a number matches a query. It can't prove the query asked the right thing, which is why every query is listed in the report for a human to read.
+- **Public datasets only.** The case studies use open data that is clean enough to reason about. Messy company data (duplicates, unclear definitions, missing joins) would need more cleaning tools than the agent has.
+- **Speed traded for trust.** Re-running every query to check each number costs extra tool calls and time on every report. That's the right trade for analysis someone acts on, and the wrong one for quick exploration.
 - The sandbox protects a local tool. It isn't a security boundary for untrusted users; run it in a
   container if you expose it.
 - The checker proves a number matches a query. It can't prove the query asked the right thing.
   That's why every query is listed in the report for a human to read.
 - Case studies follow the same tool path as the agent, but their steps are scripted so they're
-  reproducible without an API key.
+  reproducible without an API key. They show the pipeline works; they aren't a measure of how well
+  the model plans an analysis on its own (the evals cover that).
 
 ## License
 
