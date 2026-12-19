@@ -120,3 +120,9 @@ python -m evals.run_evals --truth     # see the ground truths without calling th
 ## License
 
 MIT. Data belongs to its publishers under CC BY 4.0.
+
+## What I learned
+
+**Don't trust a number an AI wrote: re-run it.** Language models can state a wrong number confidently. Here every finding must point to the exact query that produced it, and an independent checker re-runs each query outside the model. If the claim doesn't match, it goes back to be fixed or dropped. The model also never gets to run arbitrary code: each query is checked against a list of allowed syntax first.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/datasleuth.html), where I explain the tech behind my projects in plain words.
